@@ -302,7 +302,7 @@ const TL = (p, k, pairs) => (p[k] || []).map((v, i) => {
 
 /* тексты главной: SITE.tr[язык], если пусто — русский */
 const ST = k => (SITE.tr && SITE.tr[LANG] && SITE.tr[LANG][k]) || SITE[k] || '';
-const SITE_DEF = { hero:'site/reception.jpg', aboutImg:'site/facade.jpg', atmosphere:['site/lobby.jpg','site/lounge.jpg'] };
+const SITE_DEF = { hero:'site/media/site/reception.jpg', aboutImg:'site/media/site/facade.jpg', atmosphere:['site/media/site/lobby.jpg','site/media/site/lounge.jpg'] };
 const SI = k => SITE[k] === undefined ? SITE_DEF[k] : SITE[k];
 const CROWN = '<svg class="crown" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M6 22l12 10 14-20 14 20 12-10-5 28H11z"/><rect x="11" y="52" width="42" height="5" rx="1.5"/><circle cx="6" cy="20" r="3.5"/><circle cx="32" cy="10" r="3.5"/><circle cx="58" cy="20" r="3.5"/></svg>';
 const isHome = () => !/profile-\d+/.test(location.hash);
