@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Личный кабинет</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--bg2:#121219;--card:#17171f;--line:#262632;--text:#ecebf2;--muted:#9a98a8;--accent:#d4a373;--accent2:#b5838d;--danger:#e5484d;--ok:#3dd68c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;min-height:100vh;
+  background-image:radial-gradient(ellipse at top,#2a1d26 0%,transparent 55%);background-attachment:fixed}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600}
+a{color:var(--accent)}
+button,input,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* вход */
+.login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.login form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:14px}
+.login h1{font-size:34px;text-align:center}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:70px}
+label{display:grid;gap:6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;transition:.2s;white-space:nowrap;text-decoration:none;color:var(--text)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1014;border:0;font-weight:600}
+.btn.primary:disabled{opacity:.5;cursor:default}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover{border-color:var(--danger)}
+.icon{width:30px;height:30px;padding:0;display:inline-grid;place-items:center;border-radius:8px;flex:none}
+
+/* шапка */
+.bar{position:sticky;top:0;z-index:10;background:rgba(11,11,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font-size:24px;margin-right:auto}
+.status{font-size:12px;color:var(--muted)}
+.status.dirty{color:var(--accent)}
+.status.ok{color:var(--ok)}
+
+.main{max-width:1000px;margin:0 auto;padding:20px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#editor{grid-template-columns:minmax(0,1fr)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tab.active{border-color:var(--accent);color:var(--accent)}
+
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:24px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 small{font-family:Inter;font-size:12px;color:var(--muted);font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+
+/* медиа */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mitem{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mitem:hover img,.mitem:hover video{transform:scale(1.06)}
+.mitem .ctrl{position:absolute;inset:auto 6px 6px 6px;display:flex;gap:4px;justify-content:center;opacity:0;transition:.2s}
+.mitem:hover .ctrl,.mitem:focus-within .ctrl{opacity:1}
+.mitem .ctrl button{background:rgba(0,0,0,.75);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer}
+.mitem .ctrl button.del:hover{background:var(--danger)}
+@media (hover:none){.mitem .ctrl{opacity:1}}
+.drop{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;transition:.2s;padding:10px;font-size:13px}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--accent)}
+.drop.busy{pointer-events:none;opacity:.6}
+.avatar-row{display:flex;gap:16px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--bg2);border:2px solid var(--accent);flex:none;display:grid;place-items:center;color:var(--muted);font-size:11px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* списки */
+.rows{display:grid;gap:8px}
+.row{display:flex;gap:6px;align-items:center}
+.row input{flex:1;min-width:0}
+.row input.short{flex:0 0 120px}
+.add{margin-top:10px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+.seg button[data-status="online"].on{color:var(--ok)}
+.srow{display:grid;grid-template-columns:130px auto 1fr 1fr;gap:10px;align-items:center;padding:6px 0}
+.srow+.srow{border-top:1px dashed var(--line)}
+.srow input[type=time]{color-scheme:dark}
+.srow.off input[type=time]{opacity:.35}
+.sw{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--accent)}
+.live{font-family:Inter;font-size:12px;font-weight:500;margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.live.on{color:var(--ok);border-color:rgba(61,214,140,.4)}
+.live.off{color:var(--muted)}
+.srow input[type=time]{min-width:0}
+.btn.add{white-space:normal;text-align:left}
+@media (max-width:400px){.sw .txt{display:none}}
+.card h2{flex-wrap:wrap}
+@media (max-width:640px){.srow{grid-template-columns:auto 1fr 1fr;gap:8px}.srow .dn{grid-column:1/-1;font-weight:500}.srow input[type=time]{padding:8px 6px}.live{margin-left:0}}
+.langrow{padding-top:0!important;color:var(--muted);font-size:13px}
+.trflag{display:none;order:9;width:100%;border:0;border-radius:10px;padding:8px 12px;background:var(--accent);color:#1a1014;font-weight:600;text-align:left;cursor:pointer}
+.trflag::after{content:'  ← нажми, чтобы вернуться к русскому';font-weight:400}
+body.trmode .trflag{display:block}
+body.trmode .bar{background:rgba(40,28,18,.92)}
+.langrow .seg button{padding:6px 12px}
+.trnote{border:1px solid rgba(212,163,115,.35);background:rgba(212,163,115,.07);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--text)}
+.ro{flex:0 0 120px;color:var(--muted);font-size:13px;padding:0 6px}
+.danger-zone{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--card);border:1px solid var(--line);padding:10px 18px;border-radius:12px;transition:.3s;z-index:30}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.row input:not(.short){flex-basis:100%}
+  .bar .in{gap:6px}.bar h1{font-size:20px}.bar .btn{padding:7px 10px;font-size:13px}.status{order:9;width:100%}.row input.short{flex-basis:80px}}
+</style>
+</head>
+<body>
+
+<!-- ============ ВХОД ============ -->
+<div class="login" id="loginView">
+  <form id="loginForm">
+    <h1>Личный кабинет</h1>
+    <label>Пароль<input type="password" id="pwd" autocomplete="current-password" required autofocus></label>
+    <div class="err" id="loginErr"></div>
+    <button class="btn primary" type="submit">Войти</button>
+    <a href="/" style="text-align:center;font-size:13px">← на сайт</a>
+  </form>
+</div>
+
+<!-- ============ КАБИНЕТ ============ -->
+<div id="adminView" class="hidden">
+  <div class="bar"><div class="in">
+    <h1>Кабинет</h1>
+    <span class="status" id="status">Все изменения сохранены</span>
+    <a class="btn" id="viewLink" href="/" target="_blank">Открыть на сайте ↗</a>
+    <button class="btn primary" id="saveBtn" disabled>Сохранить</button>
+    <button class="btn" id="logoutBtn">Выйти</button>
+  </div>
+  <div class="in langrow">
+    <span>Заполняю тексты на языке:</span>
+    <button class="trflag" id="trflag" title="Вернуться к русскому"></button>
+    <div class="seg" id="elang" style="margin:0">
+      <button data-elang="ru" class="on">🇷🇺 Русский</button><button data-elang="en">🇬🇧 English</button><button data-elang="ka">🇬🇪 ქართული</button>
+    </div>
+  </div></div>
+
+  <div class="main">
+    <div class="tabs" id="tabs"></div>
+    <div id="editor" style="display:grid;gap:18px"></div>
+
+    <div class="card">
+      <h2>Главная страница</h2>
+      <p class="hint" style="margin:-4px 0 12px">Это первое, что видит посетитель: обложка, название, короткая фраза, каталог всех анкет. Пустой перевод — на сайте будет русский текст.</p>
+      <label>Название сайта (большими буквами)<input data-site="title" placeholder="TABU"></label>
+      <div id="homeImgs" style="display:grid;gap:16px;margin-top:16px"></div>
+      <div id="homeTexts" style="display:grid;gap:14px;margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Настройки сайта</h2>
+      <div class="grid2">
+        <label>Текст в подвале<input data-site="footer"></label>
+        <label>Часовой пояс для графика<input data-site="timezone" list="tzlist" placeholder="Europe/Moscow"></label>
+      </div>
+      <datalist id="tzlist"><option>Europe/Moscow</option><option>Asia/Tbilisi</option><option>Asia/Dubai</option><option>Europe/Istanbul</option><option>Europe/Kiev</option><option>Europe/Minsk</option><option>Asia/Almaty</option><option>Asia/Yerevan</option><option>Asia/Baku</option><option>Europe/Berlin</option><option>Asia/Bangkok</option></datalist>
+      <p class="hint">По этому поясу считается «онлайн» в режиме «По графику».</p>
+      <label style="margin-top:14px">Сообщение в WhatsApp (подставляется, когда клиент нажимает кнопку WhatsApp)
+        <textarea rows="3" data-site="waMessage" placeholder="Пусто — стандартный текст на английском"></textarea></label>
+      <p class="hint"><b>{name}</b> — имя девушки, <b>{link}</b> — ссылка на её анкету. Пусто — будет стандартный текст:<br><i>Hey {name} 😘 I just came across your profile and honestly couldn't stop looking… You're stunning 🔥 Are you free to meet? 😉 {link}</i></p>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="filePicker" class="hidden" multiple>
+<div class="toast" id="toast"></div>
+
+<script src="countries.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA = null, cur = 0, dirty = false;
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400); }
+function setDirty(v){
+  dirty = v; $('#saveBtn').disabled = !v;
+  const s = $('#status'); s.className = 'status ' + (v ? 'dirty' : 'ok');
+  s.textContent = v ? '● Есть несохранённые изменения' : 'Все изменения сохранены';
+}
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue=''; } });
+
+async function api(path, body){
+  const r = await fetch(path, body === undefined ? {cache:'no-store'} :
+    {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(()=>({}));
+  if (r.status === 401 && path !== '/api/login') { showLogin(); throw new Error('Сессия истекла, войди снова'); }
+  if (!r.ok) throw new Error(j.error || 'Ошибка ' + r.status);
+  return j;
+}
+
+/* ---------- вход / выход ---------- */
+function showLogin(){ $('#loginView').classList.remove('hidden'); $('#adminView').classList.add('hidden'); }
+async function showAdmin(){
+  // после повторного входа несохранённые правки не теряем
+  if (dirty && DATA){ $('#loginView').classList.add('hidden'); $('#adminView').classList.remove('hidden'); toast('Вошёл снова — теперь нажми «Сохранить»'); return; }
+  DATA = await api('/api/data');
+  DATA.site = DATA.site || {};
+  DATA.profiles = DATA.profiles || [];
+  DATA.profiles.forEach(normalize);
+  $('#loginView').classList.add('hidden'); $('#adminView').classList.remove('hidden');
+  $('[data-site="footer"]').value = DATA.site.footer || '';
+  $('[data-site="title"]').value = DATA.site.title || '';
+  $('[data-site="waMessage"]').value = DATA.site.waMessage || '';
+  siteDefaults(); renderHomeImgs();
+  renderHomeTexts();
+  if (!DATA.site.timezone) DATA.site.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  $('[data-site="timezone"]').value = DATA.site.timezone;
+  renderAll(); setDirty(false);
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#loginErr').textContent = '';
+  try { await api('/api/login', {password: $('#pwd').value}); $('#pwd').value=''; await showAdmin(); }
+  catch(err){ $('#loginErr').textContent = err.message; }
+});
+$('#logoutBtn').addEventListener('click', async () => {
+  if (dirty && !confirm('Есть несохранённые изменения. Всё равно выйти?')) return;
+  await api('/api/logout', {}); setDirty(false); showLogin();
+});
+$('[data-site="footer"]').addEventListener('input', e => { DATA.site.footer = e.target.value; setDirty(true); });
+$('[data-site="title"]').addEventListener('input', e => { DATA.site.title = e.target.value; setDirty(true); });
+$('[data-site="waMessage"]').addEventListener('input', e => { DATA.site.waMessage = e.target.value; setDirty(true); });
+
+/* ---------- тексты главной: русский + переводы рядом ---------- */
+const HOME_LANGS = [['ru','🇷🇺 Русский'],['en','🇬🇧 English'],['ka','🇬🇪 ქართული']];
+/* ---------- фото главной ---------- */
+const SITE_DEF = { hero:'media/site/reception.jpg', atmosphere:['media/site/lobby.jpg','media/site/lounge.jpg'] };
+function siteDefaults(){ for (const k in SITE_DEF) if (DATA.site[k] === undefined) DATA.site[k] = Array.isArray(SITE_DEF[k]) ? [...SITE_DEF[k]] : SITE_DEF[k]; }
+const thumb = (src, ctrl) => `<div class="mitem" style="aspect-ratio:4/3">${src ? `<img src="${esc(src)}" alt="">` : ''}<div class="ctrl">${ctrl}</div></div>`;
+function renderHomeImgs(){
+  const S = DATA.site;
+  const one = (k, title, hint) => `<div><b style="font-size:13px">${title}</b> <span class="hint">${hint}</span>
+    <div class="mgrid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:8px">
+      ${S[k] ? thumb(S[k], `<button class="del" data-sclear="${k}" title="Убрать">✕</button>`) : ''}
+      <div class="drop" style="aspect-ratio:4/3" data-supload="${k}">＋<br>${S[k] ? 'Заменить фото' : 'Загрузить фото'}</div>
+    </div></div>`;
+  $('#homeImgs').innerHTML = one('hero','Обложка (большое фото сверху)','— лучше горизонтальное, без надписей')
+;
+}
+$('#homeImgs').addEventListener('click', e => {
+  const b = e.target.closest('[data-supload],[data-sclear],[data-sdel],[data-smove]'); if (!b) return;
+  const S = DATA.site, d = b.dataset;
+  if (d.supload) return pick('site:' + d.supload);
+  if (d.sclear) S[d.sclear] = '';
+  if (d.sdel) S.atmosphere.splice(+d.sdel, 1);
+  if (d.smove){ const [i,dir] = d.smove.split(':').map(Number), j = i + dir, a = S.atmosphere;
+    if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; }
+  setDirty(true); renderHomeImgs();
+});
+['dragover','dragleave','drop'].forEach(t => $('#homeImgs').addEventListener(t, e => {
+  const z = e.target.closest('.drop'); if (!z) return; e.preventDefault();
+  z.classList.toggle('over', t === 'dragover');
+  if (t === 'drop') uploadSite(z.dataset.supload, [...e.dataTransfer.files]);
+}));
+async function uploadSite(k, files){
+  files = files.filter(f => f.type.startsWith('image/')); if (!files.length) return toast('Нужна картинка');
+  if (k !== 'atmosphere') files = files.slice(0, 1);
+  for (const f of files){
+    try { toast('Загрузка…'); const r = await api('/api/upload', {name: f.name, data: await toB64(f)});
+      if (k === 'atmosphere') DATA.site.atmosphere.push(r.path); else DATA.site[k] = r.path; setDirty(true); }
+    catch(err){ toast(`«${f.name}»: ${err.message}`); }
+  }
+  renderHomeImgs(); toast('Загружено — нажми «Сохранить»');
+}
+
+function renderHomeTexts(){
+  const S = DATA.site, get = (l,k) => l === 'ru' ? (S[k] || '') : ((S.tr && S.tr[l] && S.tr[l][k]) || '');
+  $('#homeTexts').innerHTML = HOME_LANGS.map(([l, name]) => `
+    <div style="display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px">
+      <b style="font-size:13px">${name}</b>
+      <label>Короткая фраза под названием<input data-home="${l}:subtitle" value="${esc(get(l,'subtitle'))}" placeholder="${esc(l==='ru' ? 'Например: Лучшие анкеты города' : get('ru','subtitle'))}"></label>
+    </div>`).join('');
+}
+document.addEventListener('input', e => {
+  const t = e.target.closest('[data-home]'); if (!t) return;
+  const [l, k] = t.dataset.home.split(':'), S = DATA.site;
+  if (l === 'ru') S[k] = t.value;
+  else { S.tr = S.tr || {}; S.tr[l] = S.tr[l] || {}; S.tr[l][k] = t.value; }
+  setDirty(true);
+});
+$('[data-site="timezone"]').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  try { new Intl.DateTimeFormat('en', {timeZone: v}); e.target.style.borderColor = ''; DATA.site.timezone = v; setDirty(true); updateLive(); }
+  catch(err){ e.target.style.borderColor = 'var(--danger)'; }
+});
+
+/* ---------- сохранение ---------- */
+async function save(){
+  $('#saveBtn').disabled = true;
+  try { await api('/api/data', DATA); setDirty(false); toast('Сохранено ✓'); }
+  catch(err){ toast(err.message); setDirty(true); }
+}
+$('#saveBtn').addEventListener('click', save);
+document.addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey) && e.key==='s'){ e.preventDefault(); if(dirty) save(); } });
+
+/* ---------- модель ---------- */
+function normalize(p){
+  p.photos = (p.photos||[]).filter(Boolean);       // пустые заглушки убираем
+  p.videos = (p.videos||[]).filter(Boolean);
+  for (const k of ['service','rules','hygiene','prices','extra']) p[k] = p[k] || [];
+  for (const k of ['name','tagline','city','priceFrom','avatar','telegram','whatsapp','note','scheduleNote']) p[k] = p[k] ?? '';
+  p.status = p.status || 'auto';
+  if (!p.country) p.country = DEFAULT_COUNTRY;   // все прежние анкеты — Грузия
+  if (!Array.isArray(p.priceCols)) p.priceCols = ['У меня', 'Выезд'];
+  if (!Array.isArray(p.schedule) || p.schedule.length !== 7)
+    p.schedule = Array.from({length:7}, (_,i) => ({on: i < 6, from:'10:00', to:'22:00'}));
+  return p;
+}
+function blankProfile(){
+  const id = Math.max(0, ...DATA.profiles.map(p => +p.id || 0)) + 1;
+  return normalize({id, name:'Профиль '+id, telegram:'https://t.me/', whatsapp:'https://wa.me/',
+    prices:[['1 час','']], service:[''], extra:[], rules:[''], hygiene:['']});
+}
+const P = () => DATA.profiles[cur];
+
+/* ---------- переводы ----------
+   Русский — основной текст (p.name, p.service …). Переводы лежат в p.tr.en / p.tr.ka.
+   Пустой перевод = на сайте покажется русский вариант. */
+let ELANG = 'ru';
+const LNAME = {en:'English', ka:'ქართული (грузинский)'};
+const TR_LISTS = ['prices','service','extra','rules'];
+const trObj = p => { p.tr = p.tr || {}; p.tr[ELANG] = p.tr[ELANG] || {}; return p.tr[ELANG]; };
+const trVal = (p,k) => (p.tr && p.tr[ELANG] && p.tr[ELANG][k]) || '';
+const trItem = (p,k,i) => (p.tr && p.tr[ELANG] && p.tr[ELANG][k] && p.tr[ELANG][k][i]) || '';
+// перестановка/удаление пунктов делается и во всех переводах, чтобы они не съехали
+function syncTr(p, k, fn){
+  for (const l of Object.keys(p.tr || {})){
+    const a = p.tr[l][k]; if (!Array.isArray(a)) continue;
+    while (a.length < p[k].length + 1) a.push('');
+    fn(a);
+  }
+}
+function setELang(l){
+  ELANG = l;
+  document.querySelectorAll('#elang button').forEach(x => x.classList.toggle('on', x.dataset.elang === l));
+  document.body.classList.toggle('trmode', l !== 'ru');
+  $('#trflag').textContent = l === 'ru' ? '' : `✎ Режим перевода: ${LNAME[l]} — здесь пишется только перевод`;
+}
+$('#elang').addEventListener('click', e => {
+  const b = e.target.closest('[data-elang]'); if (!b) return;
+  setELang(b.dataset.elang); renderEditor();
+});
+$('#trflag').addEventListener('click', () => { setELang('ru'); renderEditor(); });
+
+/* ---------- онлайн (та же логика, что на сайте) ---------- */
+const DAYS = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const toMin = s => { const [h,m] = String(s||'0:0').split(':').map(Number); return (h||0)*60 + (m||0); };
+function isOnline(p){
+  if (p.status === 'online') return true;
+  if (p.status === 'offline') return false;
+  let tz; try { new Intl.DateTimeFormat('en',{timeZone:DATA.site.timezone}); tz = DATA.site.timezone; } catch(e){}
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const g = t => parts.find(x => x.type===t).value;
+  const day = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), min = (+g('hour')%24)*60 + +g('minute');
+  const t = p.schedule[day], y = p.schedule[(day+6)%7];
+  if (t.on){ const f=toMin(t.from), e=toMin(t.to); if (f===e || (f<e ? min>=f && min<e : min>=f)) return true; }
+  if (y.on){ const f=toMin(y.from), e=toMin(y.to); if (f>e && min<e) return true; }
+  return false;
+}
+function updateLive(){
+  const el = $('#live'); if (!el || !P()) return;
+  const on = isOnline(P());
+  el.className = 'live ' + (on?'on':'off'); el.textContent = 'Сейчас на сайте: ' + (on ? '● онлайн' : 'не в сети');
+}
+setInterval(updateLive, 30000);
+
+/* ---------- отрисовка ---------- */
+function renderAll(){ renderTabs(); renderEditor(); }
+
+function renderTabs(){
+  $('#tabs').innerHTML = DATA.profiles.map((p,i) =>
+    `<button class="tab ${i===cur?'active':''}" data-tab="${i}">${esc(p.name || 'Без имени')}</button>`).join('')
+    + `<button class="tab" id="addProfile">+ Новый профиль</button>`;
+}
+$('#tabs').addEventListener('click', e => {
+  if (e.target.id === 'addProfile'){ DATA.profiles.push(blankProfile()); cur = DATA.profiles.length-1; setELang('ru'); setDirty(true); renderAll();
+    toast('Профиль добавлен — заполни и нажми «Сохранить»'); return; }
+  const t = e.target.closest('[data-tab]'); if (t){ cur = +t.dataset.tab; setELang('ru'); renderAll(); }
+});
+
+const countryField = () => `<label>Страна <span class="hint">— по ней анкету находят на главной</span><select data-f="country">${
+  CONTINENTS.map(g => `<optgroup label="${esc(g.name.ru)}">${[...g.countries].sort((a,b) => a.ru.localeCompare(b.ru,'ru'))
+    .map(x => `<option value="${x.code}"${x.code === P().country ? ' selected' : ''}>${esc(x.ru)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+const field = (k, label, ph='') => `<label>${label}<input data-f="${k}" value="${esc(P()[k])}" placeholder="${esc(ph)}"></label>`;
+// поле, которое переводится: на RU правит основной текст, на EN/KA — перевод (подсказка = русский текст)
+const tfield = (k, label, ph='', area=false) => {
+  const p = P(), ru = ELANG === 'ru';
+  const val = ru ? p[k] : trVal(p,k), hint = ru ? ph : (p[k] || ph);
+  const attr = ru ? `data-f="${k}"` : `data-tf="${k}"`;
+  return `<label>${label}${ru?'':' · '+ELANG.toUpperCase()}${area
+    ? `<textarea ${attr} placeholder="${esc(hint)}">${esc(val)}</textarea>`
+    : `<input ${attr} value="${esc(val)}" placeholder="${esc(hint)}">`}</label>`;
+};
+
+function mediaGrid(kind){
+  const list = P()[kind];
+  return `<div class="mgrid">
+    ${list.map((src,i) => `<div class="mitem">
+      ${kind==='videos' ? `<video src="${esc(src)}" muted loop playsinline preload="metadata"></video>` : `<img src="${esc(src)}" alt="">`}
+      <div class="ctrl">
+        <button title="Левее" data-move="${kind}:${i}:-1">←</button>
+        <button title="Правее" data-move="${kind}:${i}:1">→</button>
+        <button title="Удалить" class="del" data-delm="${kind}:${i}">✕</button>
+      </div></div>`).join('')}
+    <div class="drop" data-upload="${kind}">＋<br>${kind==='videos'?'Добавить видео':'Добавить фото'}<br><small>или перетащи сюда</small></div>
+  </div>`;
+}
+
+function listEditor(key, pairs){
+  const list = P()[key];
+  if (ELANG !== 'ru'){
+    const p = P();
+    return `<div class="rows">${list.map((v,i) => `<div class="row">
+        <input data-tl="${key}:${i}" value="${esc(trItem(p,key,i))}" placeholder="${esc(pairs ? v[0] : v)}">
+        ${pairs ? `<span class="ro">${esc(v.slice(1).filter(Boolean).join(' / '))}</span>` : ''}
+      </div>`).join('') || '<p class="hint">Пунктов нет — добавь их на русском.</p>'}</div>
+      <p class="hint">Добавлять, удалять и менять порядок пунктов — на вкладке «Русский».</p>`;
+  }
+  return `<div class="rows">${list.map((v,i) => `<div class="row">
+      ${pairs ? `<input data-l="${key}:${i}:0" value="${esc(v[0])}" placeholder="Название">
+                 <input class="short" data-l="${key}:${i}:1" value="${esc(v[1])}" placeholder="${key==='prices' ? (P().priceCols[0]||'Цена') : 'Цена'}">
+                 ${key==='prices' ? `<input class="short" data-l="${key}:${i}:2" value="${esc(v[2]||'')}" placeholder="${esc(P().priceCols[1]||'Цена 2')}">` : ''}`
+              : `<input data-l="${key}:${i}" value="${esc(v)}" placeholder="Текст пункта">`}
+      <button class="btn icon" title="Выше" data-lmove="${key}:${i}:-1">↑</button>
+      <button class="btn icon" title="Ниже" data-lmove="${key}:${i}:1">↓</button>
+      <button class="btn icon danger" title="Удалить" data-ldel="${key}:${i}">✕</button>
+    </div>`).join('')}</div>
+    <button class="btn add" data-ladd="${key}:${pairs?1:0}">+ Добавить пункт</button>`;
+}
+
+function renderEditor(){
+  const p = P();
+  if (!p){ $('#editor').innerHTML = '<div class="card">Профилей нет — добавь новый.</div>'; return; }
+  $('#viewLink').href = '/#profile-' + p.id;
+  $('#editor').innerHTML = `
+  ${ELANG !== 'ru' ? `<div class="trnote">Сейчас ты пишешь перевод на <b>${LNAME[ELANG]}</b>. Серым показан русский текст — если поле оставить пустым, на сайте будет русский вариант. Фото, ссылки, цены и график общие для всех языков.</div>` : ''}
+  <div class="card"><h2>Основное</h2>
+    <div class="avatar-row" style="margin-bottom:16px">
+      <div class="avatar">${p.avatar ? `<img src="${esc(p.avatar)}" alt="">` : 'Нет фото'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-upload="avatar">Загрузить аватар</button>
+        ${p.avatar ? '<button class="btn danger" data-clear-avatar>Убрать</button>' : ''}
+      </div>
+    </div>
+    <div class="grid2">
+      ${tfield('name','Имя / название')}
+      ${countryField()}
+      ${tfield('city','Город — пиши одинаково, по нему фильтр на главной')}
+      ${tfield('tagline','Слоган / описание')}
+      ${field('priceFrom','Цена «от»','$500')}
+    </div>
+  </div>
+
+  <div class="card"><h2>Связь <small>только Telegram и WhatsApp</small></h2>
+    <div class="grid2">
+      ${field('telegram','Ссылка Telegram','https://t.me/username')}
+      ${field('whatsapp','Ссылка WhatsApp','https://wa.me/79990000000')}
+    </div>
+  </div>
+
+  <div class="card"><h2>Онлайн и график работы <span class="live" id="live"></span></h2>
+    <div class="seg">
+      <button data-status="auto" class="${p.status==='auto'?'on':''}">По графику</button>
+      <button data-status="online" class="${p.status==='online'?'on':''}">● Всегда онлайн</button>
+      <button data-status="offline" class="${p.status==='offline'?'on':''}">Не в сети</button>
+    </div>
+    ${DAYS.map((d,i) => { const s = p.schedule[i]; return `<div class="srow ${s.on?'':'off'}">
+      <span class="dn">${d}</span>
+      <label class="sw"><input type="checkbox" data-s="${i}:on" ${s.on?'checked':''}><span class="txt">работаю</span></label>
+      <input type="time" data-s="${i}:from" value="${esc(s.from)}" aria-label="${d}, с">
+      <input type="time" data-s="${i}:to" value="${esc(s.to)}" aria-label="${d}, до">
+    </div>`; }).join('')}
+    <button class="btn add" data-copy-mon>Как в понедельник → на все рабочие дни</button>
+    <p class="hint">Если «до» меньше «с» (например 20:00 – 04:00), смена считается через полночь. Одинаковое время = круглосуточно.</p>
+    <div style="margin-top:14px">${tfield('scheduleNote','Примечание под графиком','Например: время тбилисское')}</div>
+  </div>
+
+  <div class="card"><h2>Фото <small>${p.photos.length} шт.</small></h2>${mediaGrid('photos')}
+    <p class="hint">Наведи на фото, чтобы сдвинуть или удалить его. Можно выбрать сразу несколько файлов.</p></div>
+  <div class="card"><h2>Видео <small>${p.videos.length} шт.</small></h2>${mediaGrid('videos')}</div>
+
+  <div class="card"><h2>Цены</h2>
+    <div class="grid2" style="margin-bottom:14px">
+      <label>Подпись 1-й колонки${ELANG==='ru'?'':' · '+ELANG.toUpperCase()}<input data-pc="0" value="${esc(ELANG==='ru' ? p.priceCols[0] : ((p.tr&&p.tr[ELANG]&&p.tr[ELANG].priceCols||[])[0]||''))}" placeholder="${esc(ELANG==='ru' ? 'У меня' : p.priceCols[0])}"></label>
+      <label>Подпись 2-й колонки${ELANG==='ru'?'':' · '+ELANG.toUpperCase()}<input data-pc="1" value="${esc(ELANG==='ru' ? p.priceCols[1] : ((p.tr&&p.tr[ELANG]&&p.tr[ELANG].priceCols||[])[1]||''))}" placeholder="${esc(ELANG==='ru' ? 'Выезд' : p.priceCols[1])}"></label>
+    </div>
+    ${listEditor('prices', true)}
+    <p class="hint">Если вторую цену не заполнить ни в одной строке, на сайте будет одна колонка.</p></div>
+  <div class="card"><h2>Услуги</h2>${listEditor('service')}</div>
+  <div class="card"><h2>Доп. услуги</h2>${listEditor('extra', true)}</div>
+  <div class="card"><h2>Правила</h2>${listEditor('rules')}
+    <div style="margin-top:14px">${tfield('note','Примечание (выделенный блок)','',true)}</div>
+  </div>
+
+  <div class="card danger-zone">
+    <span class="hint" style="margin:0">Адрес на сайте: /#profile-${p.id}</span>
+    <button class="btn danger" data-del-profile>Удалить профиль</button>
+  </div>`;
+
+  updateLive();
+  document.querySelectorAll('.mitem video').forEach(v => {
+    v.parentElement.addEventListener('mouseenter', () => v.play().catch(()=>{}));
+    v.parentElement.addEventListener('mouseleave', () => v.pause());
+  });
+}
+
+/* ---------- правка полей ---------- */
+$('#editor').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.f){ P()[t.dataset.f] = t.value; setDirty(true); if (t.dataset.f==='name') renderTabs(); }
+  if (t.dataset.s){
+    const [i,k] = t.dataset.s.split(':'); const s = P().schedule[+i];
+    s[k] = k === 'on' ? t.checked : t.value;
+    if (k === 'on') t.closest('.srow').classList.toggle('off', !t.checked);
+    setDirty(true); updateLive();
+  }
+  if (t.dataset.pc !== undefined){
+    const i = +t.dataset.pc;
+    if (ELANG === 'ru') P().priceCols[i] = t.value;
+    else { const o = trObj(P()); o.priceCols = o.priceCols || ['','']; o.priceCols[i] = t.value; }
+    setDirty(true);
+  }
+  if (t.dataset.tf){ trObj(P())[t.dataset.tf] = t.value; setDirty(true); }
+  if (t.dataset.tl){
+    const [k,i] = t.dataset.tl.split(':'); const o = trObj(P());
+    o[k] = o[k] || []; while (o[k].length <= +i) o[k].push('');
+    o[k][+i] = t.value; setDirty(true);
+  }
+  if (t.dataset.l){
+    const [k,i,j] = t.dataset.l.split(':');
+    if (j !== undefined) P()[k][+i][+j] = t.value; else P()[k][+i] = t.value;
+    setDirty(true);
+  }
+});
+
+const swap = (arr,i,d) => { const j=i+d; if (j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; };
+
+$('#editor').addEventListener('click', e => {
+  const b = e.target.closest('button,.drop'); if (!b) return;
+  const d = b.dataset, p = P();
+  if (d.move || d.lmove){ const [k,i,dir]=(d.move||d.lmove).split(':');
+    if (swap(p[k],+i,+dir)){ if (TR_LISTS.includes(k)) syncTr(p,k,a => swap(a,+i,+dir)); setDirty(true); renderEditor(); } }
+  else if (d.delm || d.ldel){ const [k,i]=(d.delm||d.ldel).split(':');
+    p[k].splice(+i,1); if (TR_LISTS.includes(k)) syncTr(p,k,a => a.splice(+i,1)); setDirty(true); renderEditor(); }
+  else if (d.ladd){ const [k,pair]=d.ladd.split(':'); p[k].push(pair==='1' ? (k==='prices' ? ['','',''] : ['','']) : ''); setDirty(true); renderEditor();
+                    const ins = document.querySelector(`[data-l^="${k}:${p[k].length-1}"]`); ins && ins.focus(); }
+  else if (d.upload){ pick(d.upload); }
+  else if (d.status){ p.status = d.status; setDirty(true);
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); updateLive(); }
+  else if ('copyMon' in d){ const m = p.schedule[0];
+    p.schedule.forEach(s => { if (s.on){ s.from = m.from; s.to = m.to; } }); setDirty(true); renderEditor(); }
+  else if ('clearAvatar' in d){ p.avatar=''; setDirty(true); renderEditor(); }
+  else if ('delProfile' in d){
+    if (!confirm(`Удалить «${p.name}»? Изменение применится после «Сохранить».`)) return;
+    DATA.profiles.splice(cur,1); cur = Math.max(0,cur-1); setDirty(true); renderAll();
+  }
+});
+
+/* ---------- загрузка файлов ---------- */
+const ACCEPT = { photos:'image/*', avatar:'image/*', videos:'video/*' };
+let pickTarget = null;
+function pick(kind){ pickTarget = kind; const f=$('#filePicker'); const site = kind.startsWith('site:');
+  f.accept = site ? 'image/*' : ACCEPT[kind]; f.multiple = site ? kind === 'site:atmosphere' : kind!=='avatar'; f.value=''; f.click(); }
+$('#filePicker').addEventListener('change', e => pickTarget.startsWith('site:')
+  ? uploadSite(pickTarget.slice(5), [...e.target.files]) : upload(pickTarget, [...e.target.files]));
+
+$('#editor').addEventListener('dragover', e => { const z=e.target.closest('.drop'); if(z){ e.preventDefault(); z.classList.add('over'); } });
+$('#editor').addEventListener('dragleave', e => { const z=e.target.closest('.drop'); if(z) z.classList.remove('over'); });
+$('#editor').addEventListener('drop', e => { const z=e.target.closest('.drop'); if(!z) return; e.preventDefault(); upload(z.dataset.upload, [...e.dataTransfer.files]); });
+
+const toB64 = file => new Promise((res,rej) => { const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); });
+
+async function upload(kind, files){
+  if (!files.length) return;
+  const profile = P();
+  const zone = document.querySelector(`.drop[data-upload="${kind}"]`); zone && zone.classList.add('busy');
+  let n = 0, ok = 0;
+  for (const f of files){
+    const isVid = f.type.startsWith('video/');
+    if ((kind==='videos') !== isVid){ toast(`«${f.name}» — не тот тип файла`); continue; }
+    try {
+      toast(`Загрузка ${++n}/${files.length}…`);
+      const r = await api('/api/upload', {name: f.name, data: await toB64(f)});
+      if (kind==='avatar') profile.avatar = r.path; else profile[kind].push(r.path);
+      ok++; setDirty(true);
+    } catch(err){ toast(`«${f.name}»: ${err.message}`); }
+  }
+  renderEditor();
+  if (ok) toast('Загружено — нажми «Сохранить», чтобы появилось на сайте');
+}
+
+/* ---------- старт ---------- */
+api('/api/me').then(r => r.authed ? showAdmin() : showLogin()).catch(showLogin);
+</script>
+</body>
+</html>

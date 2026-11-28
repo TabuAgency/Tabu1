@@ -1,0 +1,647 @@
+{
+  "site": {
+    "footer": "© 2026",
+    "timezone": "Europe/Moscow"
+  },
+  "profiles": [
+    {
+      "id": 1,
+      "name": "Софа",
+      "tagline": "",
+      "city": "Тбилиси",
+      "priceFrom": "$270/700 GEL",
+      "avatar": "media/uploads/8f10157bc2174cf384ffada419b869da.jpeg",
+      "telegram": "https://t.me/+TP1lh9MUorBkM2Ey",
+      "whatsapp": "https://wa.me/+5541997787090",
+      "videos": [
+        "media/uploads/34c81dc9196147079a2f7c0e211f02ef.mp4"
+      ],
+      "photos": [
+        "media/uploads/975260fca465416dbfd27d55a2491e8f.jpeg",
+        "media/uploads/d2ed7be3d2cb45a59f909a6e9cb4d59f.jpeg",
+        "media/uploads/1c3f07040673410aa8b1563e0b25acfd.jpeg"
+      ],
+      "prices": [
+        [
+          "1 час",
+          "$270/700 GEL",
+          "$400/1000 GEL"
+        ],
+        [
+          "2 часа",
+          "$540/1400 GEL",
+          "$580/1500 GEL"
+        ],
+        [
+          "3 часа",
+          "",
+          "$1160/3000 GEL"
+        ],
+        [
+          "Ночь",
+          "$3000",
+          "$3000"
+        ]
+      ],
+      "service": [
+        "Минет без презерватива",
+        "Секс в презервативе",
+        "Расслабляющий массаж",
+        "Смена поз",
+        "GFE (girlfriend expierience)"
+      ],
+      "extra": [
+        [
+          "МБР ",
+          "+$50"
+        ],
+        [
+          "Окончание на лицо ",
+          "+$50"
+        ],
+        [
+          "Окончание на лицо",
+          "+$50"
+        ],
+        [
+          "Поцелуи",
+          "+$50"
+        ],
+        [
+          "Фут-фетиш",
+          "+50"
+        ],
+        [
+          "Игрушки",
+          "$100"
+        ]
+      ],
+      "rules": [],
+      "hygiene": [
+        "Пункт",
+        "Пункт",
+        "Пункт",
+        "Пункт"
+      ],
+      "note": "Примечание.",
+      "status": "online",
+      "schedule": [
+        {
+          "on": false,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        }
+      ],
+      "scheduleNote": "",
+      "tr": {
+        "en": {
+          "name": "Sofa",
+          "tagline": "Short description / tagline",
+          "city": "Tbilisi",
+          "note": "Note.",
+          "scheduleNote": "",
+          "prices": [
+            "1 hour",
+            "2 hours",
+            "",
+            "Night",
+            ""
+          ],
+          "extra": [
+            "Blowjob without condom",
+            "Cum on face",
+            "Cum on body",
+            "Kisses",
+            "Footjob",
+            "Toys"
+          ],
+          "service": [
+            "Blowjob Without condom",
+            "Service item",
+            "Relax massage",
+            "Change pose",
+            "GFE (Girlfriend experience)",
+            ""
+          ],
+          "rules": [],
+          "priceCols": [
+            "Incall",
+            "Outcall"
+          ]
+        }
+      },
+      "priceCols": [
+        "У меня",
+        "Выезд"
+      ],
+      "country": "GE"
+    },
+    {
+      "id": 2,
+      "name": "Оксана",
+      "tagline": "",
+      "city": "Тбилиси",
+      "priceFrom": "$270/700 GELL",
+      "avatar": "media/uploads/a0bfbaae2f434b8cad68e4434d9758ff.jpeg",
+      "telegram": "https://t.me/+TP1lh9MUorBkM2Ey",
+      "whatsapp": "https://wa.me/+4367858229511",
+      "videos": [],
+      "photos": [
+        "media/uploads/21485e7df8014f48905baa4354ab9a8c.jpeg",
+        "media/uploads/dfbd9ee771cf4b9f9798fbc22774b1a3.jpeg",
+        "media/uploads/89460175d1264b74873c31e09800e76c.jpeg"
+      ],
+      "prices": [
+        [
+          "1 час",
+          "$270/700 GEL",
+          "$400/1500 GEL"
+        ],
+        [
+          "2 часа",
+          "$540/1400 GEL",
+          "$585/1500 GEL"
+        ],
+        [
+          "3 часа",
+          "",
+          "$1160/3000 GEL"
+        ],
+        [
+          "Ночь",
+          "",
+          "$3000"
+        ]
+      ],
+      "service": [
+        "Минет без презерватива",
+        "Секс в презервативе",
+        "Cмена поз",
+        "GFE (Girlfriend experience)",
+        "Расслабляющий массаж "
+      ],
+      "extra": [
+        [
+          "Окончание в рот ",
+          "+$50"
+        ],
+        [
+          "Окончание на тело ",
+          "+$30"
+        ],
+        [
+          "Окончание на лицо ",
+          "+$50"
+        ],
+        [
+          "Поцелуи ",
+          "+$50"
+        ],
+        [
+          "Куни",
+          "+$50"
+        ],
+        [
+          "69",
+          "+$50"
+        ],
+        [
+          "Пара",
+          "+$350"
+        ],
+        [
+          "Группа",
+          "+$350"
+        ],
+        [
+          "Игрушки",
+          "+$100"
+        ]
+      ],
+      "rules": [],
+      "hygiene": [
+        "Пункт",
+        "Пункт",
+        "Пункт"
+      ],
+      "note": "Примечание.",
+      "status": "online",
+      "schedule": [
+        {
+          "on": false,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        }
+      ],
+      "scheduleNote": "",
+      "tr": {
+        "en": {
+          "name": "Oksana",
+          "tagline": "",
+          "city": "Tbilisi",
+          "note": "Note.",
+          "scheduleNote": "",
+          "prices": [
+            "1 hour",
+            "2 hours",
+            "",
+            "Night",
+            ""
+          ],
+          "extra": [
+            "cum in mouth",
+            "cum on body",
+            "cum on face",
+            "kisses",
+            "Cunilingus",
+            "",
+            "Couple",
+            "Group",
+            "Toys"
+          ],
+          "service": [
+            "Blowjob without condom",
+            "Sex with a comdom",
+            "Change pose",
+            "GFE (Girlfriend experience)",
+            ""
+          ],
+          "rules": [],
+          "priceCols": [
+            "Incall",
+            "Outcall"
+          ]
+        }
+      },
+      "priceCols": [
+        "У меня",
+        "Выезд"
+      ],
+      "country": "GE"
+    },
+    {
+      "id": 3,
+      "name": "Алсу",
+      "tagline": "",
+      "city": "Тбилиси",
+      "priceFrom": "$270/700 GEL",
+      "avatar": "media/uploads/91a7ca8729ed4682bb6ea2ac98854730.jpeg",
+      "telegram": "https://t.me/+TP1lh9MUorBkM2Ey",
+      "whatsapp": "https://wa.me/+995593183789",
+      "videos": [],
+      "photos": [
+        "media/uploads/ebb6abdd67464fe6b6342961db510a96.jpeg",
+        "media/uploads/dd098311ed36414c9c4a6d4a7c5130aa.jpeg",
+        "media/uploads/92c6c9a7e1cc416d9a0f002a4bc6f7be.jpeg"
+      ],
+      "prices": [
+        [
+          "1 час",
+          "$270/700 GEL",
+          "$400/700 GEL"
+        ],
+        [
+          "2 часа",
+          "$540/1400GEL",
+          "$585/1500 GEL"
+        ],
+        [
+          "3 часа",
+          "",
+          "$1160/3000 GEL"
+        ],
+        [
+          "Ночь",
+          "$3000"
+        ]
+      ],
+      "service": [
+        "Минет без презерватива ",
+        "Секс в презервативе ",
+        "Расслабляющий массаж",
+        "Смена поз"
+      ],
+      "extra": [
+        [
+          "Oral sex",
+          "+$30"
+        ],
+        [
+          "Поцелуи",
+          "+$50"
+        ],
+        [
+          "Фут фетиш",
+          "+$50"
+        ],
+        [
+          "Игрушки",
+          "+$100"
+        ],
+        [
+          "Доминация",
+          "+$150"
+        ]
+      ],
+      "rules": [],
+      "hygiene": [
+        "Пункт",
+        "Пункт",
+        "Пункт"
+      ],
+      "note": "Примечание.",
+      "status": "online",
+      "schedule": [
+        {
+          "on": false,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        }
+      ],
+      "scheduleNote": "",
+      "tr": {
+        "en": {
+          "name": "Alsu",
+          "tagline": "",
+          "city": "Tbilisi",
+          "note": "Note.",
+          "scheduleNote": "",
+          "prices": [
+            "1 hour",
+            "2 hours",
+            "",
+            "Night",
+            ""
+          ],
+          "extra": [
+            "Oral sex",
+            "Kisses",
+            "Footjob",
+            "Toys",
+            "Domination"
+          ],
+          "service": [
+            "Blowjob without condom",
+            "Sex with condom",
+            "Relax massage",
+            "Change pose"
+          ],
+          "rules": [],
+          "priceCols": [
+            "Incall",
+            "Outcall"
+          ]
+        }
+      },
+      "priceCols": [
+        "У меня",
+        "Выезд"
+      ],
+      "country": "GE"
+    },
+    {
+      "id": 4,
+      "name": "Сабина",
+      "telegram": "https://t.me/+TP1lh9MUorBkM2Ey",
+      "whatsapp": "https://wa.me/+995555371905",
+      "prices": [
+        [
+          "1 час",
+          "$270/700 GEL",
+          "$400/1000 GEL"
+        ],
+        [
+          "2 часа",
+          "$540/1400 GEL",
+          "$585/1500 GEL"
+        ],
+        [
+          "3 часа",
+          "$1160/3000 GEL",
+          ""
+        ],
+        [
+          "Night",
+          "$3000",
+          ""
+        ]
+      ],
+      "service": [
+        "Минет без презерватива",
+        "Секс в презервативе",
+        "Расслабляющий массаж",
+        "Смена поз",
+        "GFE (Girlfriend expierence)"
+      ],
+      "extra": [
+        [
+          "Oral sex",
+          "+$50"
+        ],
+        [
+          "Поцелуи",
+          "+$50"
+        ],
+        [
+          "Футфетиш",
+          "+$50"
+        ],
+        [
+          "Кунилингус",
+          "+$50"
+        ],
+        [
+          "Доминация",
+          "+$150"
+        ]
+      ],
+      "rules": [
+        ""
+      ],
+      "hygiene": [
+        ""
+      ],
+      "photos": [
+        "media/uploads/444bd18c51fd45bc8cb0978b43e3daac.jpeg",
+        "media/uploads/b9c21fd7949e40a7a2d92fb855681d1f.jpeg",
+        "media/uploads/05f696dbb66c4c378d9ae7ec60429d58.jpeg",
+        "media/uploads/53256c49cf5149f59101b38e0347d1a3.jpeg"
+      ],
+      "videos": [
+        "media/uploads/2ccb35407f314604a28d27440fe70363.mp4"
+      ],
+      "tagline": "",
+      "city": "Тбилиси",
+      "priceFrom": "$270/700 GELL",
+      "avatar": "media/uploads/b1db5ed819314e3b93a22c356a07215a.jpeg",
+      "note": "",
+      "scheduleNote": "",
+      "status": "online",
+      "schedule": [
+        {
+          "on": false,
+          "from": "10:00",
+          "to": "22:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        },
+        {
+          "on": true,
+          "from": "14:00",
+          "to": "04:00"
+        }
+      ],
+      "tr": {
+        "en": {
+          "name": "Sabina",
+          "tagline": "",
+          "city": "Tbilisi",
+          "note": "",
+          "scheduleNote": "",
+          "prices": [
+            "1 hour"
+          ],
+          "extra": [
+            "Oral sex",
+            "Kisses",
+            "Footjob",
+            "Cunilingus",
+            "Domination"
+          ],
+          "service": [
+            "Blowjob without condom",
+            "Sex with a condom",
+            "Relax massage",
+            "Change pose",
+            "GFE (Girlfriend experience)"
+          ],
+          "rules": [
+            ""
+          ],
+          "priceCols": [
+            "Incall",
+            "Outcall"
+          ]
+        }
+      },
+      "priceCols": [
+        "У меня",
+        "Выезд"
+      ],
+      "country": "GE"
+    }
+  ]
+}
