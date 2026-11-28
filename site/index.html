@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профили</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09060a; --bg2:#100a0d; --card:#160e12; --line:#2e1f24;
+  --text:#f1e9e2; --muted:#a8968f; --accent:#d9b46c; --accent2:#a3162e;
+  --gold:linear-gradient(135deg,#f6e2b3 0%,#d9b46c 40%,#a8803e 100%);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at top,#3a0c16 0%,transparent 55%),radial-gradient(ellipse at bottom right,#2a0810 0%,transparent 50%);
+  background-attachment:fixed;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.5px}
+h2{font-size:30px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* верхнее меню */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(9,6,10,.78);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
+body.home .top:not(.scrolled){background:transparent;border-color:transparent;backdrop-filter:none}
+.top .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.top a{white-space:nowrap;padding:7px 14px;border-radius:999px;color:var(--muted);font-size:13px;border:1px solid transparent;transition:.2s}
+.top a:hover{color:var(--text);border-color:var(--line);background:var(--card)}
+
+/* шапка профиля */
+.hero{text-align:center;padding:56px 0 32px}
+.avatar{width:198px;height:198px;border-radius:50%;margin:0 auto 18px;padding:3px;background:linear-gradient(135deg,var(--accent),var(--accent2));overflow:hidden}
+.avatar>*{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);display:grid;place-items:center;color:var(--muted);font-size:12px;transition:transform .45s}
+.avatar:hover>*{transform:scale(1.07)}
+.hero h1{font-size:46px;line-height:1.1}
+.hero .tag{color:var(--muted);margin-top:6px}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.chip b{color:var(--accent);font-weight:600}
+
+section{padding:28px 0;scroll-margin-top:70px}
+.box{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+
+/* ссылки */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:14px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.tg{background:#229ed9;color:#fff}.tg:hover{box-shadow:0 10px 30px -10px #229ed9}
+.wa{background:#25d366;color:#08240f}.wa:hover{box-shadow:0 10px 30px -10px #25d366}
+
+/* галерея */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.media{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:zoom-in}
+.media img,.media video,.media .ph{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.media:hover img,.media:hover video,.media:hover .ph{transform:scale(1.07)}
+.ph{display:grid;place-items:center;color:var(--muted);font-size:13px;background:repeating-linear-gradient(45deg,#16161e 0 12px,#1a1a23 12px 24px)}
+.media .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:6px;font-size:11px}
+.media.wide{grid-column:span 2}
+
+/* списки */
+.price-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.price-row:last-child{border:0}
+.price-row span:last-child{color:var(--accent);font-weight:600}
+.price-row.p3{display:grid;grid-template-columns:1fr minmax(70px,auto) minmax(70px,auto);gap:16px;align-items:baseline}
+.price-row.p3 span:nth-child(n+2){color:var(--accent);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.price-row.p3.head{padding-top:0}
+.price-row.p3.head span{color:var(--muted)!important;font-weight:500!important;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+ul.list{list-style:none;display:grid;gap:10px}
+ul.list li{padding-left:26px;position:relative}
+ul.list li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--accent);font-weight:600;font-size:13px}
+.note{margin-top:16px;padding:12px 16px;border-left:3px solid var(--accent2);background:rgba(181,131,141,.08);border-radius:8px;color:var(--muted);font-size:14px}
+
+/* каталог */
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pcard .img{aspect-ratio:3/4;overflow:hidden}
+.pcard .img>img,.pcard .img>.ph{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.pcard:hover .img>img,.pcard:hover .img>.ph{transform:scale(1.07)}
+.pcard .info b{font-family:"Cormorant Garamond",serif;display:block}
+.pcard .info small{color:var(--muted)}
+.pcard .now{font-size:11px;color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0}
+
+/* лайтбокс */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.open{display:flex}
+.lb img,.lb video{max-width:100%;max-height:90vh;border-radius:12px}
+.lb button{position:absolute;top:16px;right:16px;background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
+
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* онлайн */
+.avatar-wrap{position:relative;width:198px;margin:0 auto 18px}
+.avatar-wrap .avatar{margin:0}
+.dot{position:absolute;right:14px;bottom:14px;width:28px;height:28px;border-radius:50%;border:4px solid var(--bg);background:#55535f}
+.dot.on{background:#3dd68c;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,214,140,.6)}70%{box-shadow:0 0 0 12px rgba(61,214,140,0)}100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}}
+.chip.online{border-color:rgba(61,214,140,.4);color:#3dd68c}
+.chip.offline{color:var(--muted)}
+.pcard .img{position:relative}
+.pcard .st{position:absolute;top:8px;left:8px;z-index:1;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.65);}
+.pcard .st.on{color:#3dd68c}
+.pcard .st.off{color:var(--muted)}
+
+/* график */
+.sched-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:6px 2px}
+.sched-line+.sched-line{border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+.sched-line .d{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+.sched-line .t{color:var(--accent);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.sched-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;border:1px solid transparent}
+.sched-row+.sched-row{margin-top:4px}
+.sched-row .d{font-weight:500}
+.sched-row .t{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched-row.off .t{color:var(--muted);font-weight:400}
+.sched-row.today{background:rgba(212,163,115,.08);border-color:rgba(212,163,115,.3)}
+.sched-row .today-tag{font-size:11px;color:var(--accent);margin-left:8px;font-weight:400}
+
+/* языки */
+.top .wrap.topin{display:flex;align-items:center;gap:8px;overflow:visible;padding-top:8px;padding-bottom:8px}
+.menu{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.lang{display:flex;flex:none;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px Inter,sans-serif;padding:5px 9px;border-radius:999px;cursor:pointer;transition:.2s}
+.lang button:hover{color:var(--text)}
+.lang button.on{background:var(--gold);color:#1a0d08}
+
+/* главная */
+.brand{flex:none;display:flex;align-items:center;gap:8px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;letter-spacing:4px;padding:0 6px;
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent!important;border:0!important}
+.brand svg{width:20px;height:20px;color:var(--accent)}
+.mwrap{position:relative;flex:none}
+.mbtn{display:flex;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;
+  font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);transition:.2s}
+.mbtn:hover,.mbtn[aria-expanded="true"]{border-color:rgba(217,180,108,.45);background:rgba(22,14,18,.7)}
+.burger{display:grid;gap:4px;width:18px}
+.burger i{display:block;height:1.5px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s}
+.burger i:nth-child(2){width:70%}
+.mbtn[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.mbtn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
+.mbtn[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mpanel{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;max-height:70vh;overflow:auto;padding:8px;border-radius:16px;
+  background:rgba(16,10,13,.97);border:1px solid rgba(217,180,108,.3);box-shadow:0 24px 60px -20px rgba(0,0,0,.9);animation:fade .2s ease}
+.mpanel a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--text)!important;font-size:14px;border:0!important;white-space:nowrap}
+.mpanel a:hover{background:rgba(217,180,108,.1)!important}
+.mpanel .sep{height:1px;background:var(--line);margin:6px 4px}
+.mpanel .lbl{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);padding:6px 12px 2px}
+.mpanel .od{width:7px;height:7px;border-radius:50%;background:#55535f;flex:none}
+.mpanel .od.on{background:#3dd68c}
+.bleed{width:100vw;margin-left:calc(50% - 50vw)}
+.cover{position:relative;min-height:min(94vh,860px);margin-top:-55px;display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;background:#000}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.cover::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(9,6,10,.55) 0%,rgba(9,6,10,.15) 35%,rgba(9,6,10,.6) 70%,var(--bg) 100%),
+  radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%)}
+.cover .in{position:relative;z-index:1;padding:0 16px 70px;max-width:760px}
+.crown{width:54px;height:54px;color:var(--accent);filter:drop-shadow(0 0 18px rgba(217,180,108,.45));margin-bottom:6px}
+.cover h1{font-size:clamp(64px,15vw,128px);line-height:.95;letter-spacing:.14em;padding-left:.14em;
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent);margin:14px auto 0;font-size:12px;letter-spacing:.35em;text-transform:uppercase}
+.ornament::before,.ornament::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.ornament::after{transform:scaleX(-1)}
+.cover .sub{color:#e6d9cf;font-size:18px;margin-top:16px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;background:var(--gold);color:#1a0d08;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 10px 40px -10px rgba(217,180,108,.6);transition:transform .25s,box-shadow .25s}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 14px 50px -10px rgba(217,180,108,.85)}
+.cover .chip{background:rgba(9,6,10,.6);backdrop-filter:blur(8px);padding:12px 20px}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:10px}
+.htitle{text-align:center;margin-bottom:26px}
+.htitle h2{justify-content:center;font-size:40px;margin:0}
+.htitle h2::after{display:none}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.frame{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(217,180,108,.35);box-shadow:0 30px 60px -30px rgba(163,22,46,.6)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.frame:hover img{transform:scale(1.06)}
+.split h2{font-size:38px;margin-bottom:12px}
+.split h2::after{display:none}
+.about{color:var(--muted);white-space:pre-line;font-size:16px}
+.feats{display:grid;gap:10px;margin-top:20px}
+.feats div{display:flex;gap:12px;align-items:center;color:var(--text);font-size:14px}
+.feats div::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--accent)}
+.atm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.atm .media{aspect-ratio:4/3}
+.cat-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.country{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(217,180,108,.45);border-radius:999px;padding:0 14px;height:40px;transition:border-color .2s}
+.country:hover{border-color:var(--accent)}
+.country svg{width:16px;height:16px;color:var(--accent);flex:none}
+.country select{appearance:none;-webkit-appearance:none;background:none;border:0;color:var(--text);font:500 14px Inter,sans-serif;padding-right:18px;cursor:pointer;outline:none;max-width:230px}
+.country select option,.country select optgroup{background:#160e12;color:var(--text)}
+.country::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.filter{display:flex;width:max-content;margin:0;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.filter button{border:0;background:none;color:var(--muted);font:500 13px Inter,sans-serif;padding:7px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.filter button.on{background:var(--gold);color:#1a0d08}
+.pcard.hide{display:none}
+.empty-on{color:var(--muted);text-align:center;padding:30px 0;grid-column:1/-1}
+.back{display:inline-block;margin-top:24px;color:var(--muted);font-size:13px;transition:.2s}
+.back:hover{color:var(--accent)}
+.hero.withback{padding-top:8px}
+.outro{position:relative;margin-top:40px;padding:110px 16px;text-align:center;overflow:hidden}
+.outro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.outro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(9,6,10,.55) 40%,rgba(9,6,10,.7) 70%,var(--bg) 100%)}
+.outro .in{position:relative;z-index:1}
+.outro h2{justify-content:center;font-size:clamp(34px,6vw,52px)}
+.outro h2::after{display:none}
+@media (max-width:760px){ .split{grid-template-columns:1fr} .cover{min-height:86vh} }
+
+/* карточки каталога */
+.pcard{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-5px);border-color:rgba(217,180,108,.7);box-shadow:0 24px 50px -24px rgba(163,22,46,.8)}
+.pcard .info{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(180deg,transparent,rgba(9,6,10,.92) 70%)}
+.pcard .info b{font-size:26px;line-height:1.1;color:#fff}
+.pcard .info small{color:#cdbdb3}
+
+@media (max-width:640px){
+  .gallery,.catalog{grid-template-columns:1fr 1fr}
+  .links{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap topin">
+  <div class="mwrap">
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span class="burger"><i></i><i></i><i></i></span>Menu</button>
+    <div class="mpanel" id="mpanel" hidden></div>
+  </div>
+  <div class="menu" id="menu"></div>
+  <div class="lang" id="lang" role="group" aria-label="Language">
+    <button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="ka">KA</button>
+  </div>
+</div></nav>
+
+<main class="wrap" id="app"></main>
+<footer class="wrap"></footer>
+
+<div class="lb" id="lb"><button aria-label="Close">×</button><div id="lbContent"></div></div>
+
+<script src="countries.js"></script>
+<script>
+/* Данные приходят с сервера (/api/data). Менять их — в личном кабинете: /admin.html */
+let PROFILES = [];
+let SITE = {};
+let FILTER = 'all';
+let COUNTRY = (() => { try { return localStorage.getItem('country') || 'all'; } catch(e){ return 'all'; } })();
+let CITY = (() => { try { return localStorage.getItem('city') || 'all'; } catch(e){ return 'all'; } })();
+const pCity = p => String(p.city || '').trim().replace(/\s+/g,' ').toLowerCase();   // ключ города: «ТБилиси» = «Тбилиси»
+const inCountry = p => COUNTRY === 'all' || pCountry(p) === COUNTRY;
+const pCountry = p => p.country || DEFAULT_COUNTRY;   // фильтр каталога на главной: all / online
+
+/* ================= языки ================= */
+const I18N = {
+  ru: { allCities:'Все города', cityLbl:'Город', mHome:'Главная', mGirls:'Наши девушки', allCountries:'Все страны', hasProfiles:'Есть анкеты', countryLbl:'Страна', noneCountry:'В этой стране пока нет анкет', toCatalog:'Смотреть анкеты', welcome:'Добро пожаловать', aboutT:'Атмосфера роскоши', aboutD:'Приватное пространство, где каждая деталь создана для вашего комфорта. Тёплый свет, бархат и мрамор, внимательный сервис и полная конфиденциальность.', feats:['Полная конфиденциальность','Уютная приватная обстановка','Связь напрямую в Telegram и WhatsApp'], atmos:'Интерьер', ourGirls:'Наши девушки', choose:'Выбор', waitT:'Ждём вас', waitD:'Выберите анкету и напишите напрямую в Telegram или WhatsApp', home:'Главная', back:'← Все анкеты', all:'Все', onlineNow: n => `● ${n} онлайн сейчас`, noneOnline:'Сейчас никого нет онлайн', profilesN: n => { const m=n%10, h=n%100; return `${n} ` + (m===1&&h!==11 ? 'анкета' : m>=2&&m<=4&&(h<12||h>14) ? 'анкеты' : 'анкет'); }, links:'Связь', schedNav:'График', schedule:'График работы', gallery:'Фото и видео', prices:'Цены', service:'Услуги',
+        extra:'Доп. услуги', rules:'Правила', catalog:'Каталог', online:'Онлайн', offline:'Не в сети',
+        onlineS:'онлайн', offlineS:'не в сети', viewing:'вы смотрите', video:'видео', photo:'Фото', avatar:'Аватар',
+        soon:'Фото скоро', noSched:'График не указан', notWorking:'Сейчас не работаю', allDay:'круглосуточно',
+        empty:'Профилей пока нет', from: v => `от <b>${v}</b>`, fromS: v => `от ${v}`, time: (a,b) => `с ${a} до ${b}`,
+        days:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'] },
+  en: { allCities:'All cities', cityLbl:'City', mHome:'Home', mGirls:'Our girls', allCountries:'All countries', hasProfiles:'With profiles', countryLbl:'Country', noneCountry:'No profiles in this country yet', toCatalog:'View profiles', welcome:'Welcome', aboutT:'An atmosphere of luxury', aboutD:'A private space where every detail is designed for your comfort. Warm light, velvet and marble, attentive service and complete discretion.', feats:['Complete discretion','Cozy private setting','Direct contact on Telegram and WhatsApp'], atmos:'Interior', ourGirls:'Our girls', choose:'Choose', waitT:'We are waiting for you', waitD:'Pick a profile and message directly on Telegram or WhatsApp', home:'Home', back:'← All profiles', all:'All', onlineNow: n => `● ${n} online now`, noneOnline:'Nobody is online right now', profilesN: n => `${n} profile${n===1?'':'s'}`, links:'Contact', schedNav:'Schedule', schedule:'Working hours', gallery:'Photos & video', prices:'Prices', service:'Services',
+        extra:'Extra services', rules:'Rules', catalog:'Catalog', online:'Online', offline:'Offline',
+        onlineS:'online', offlineS:'offline', viewing:'viewing now', video:'video', photo:'Photo', avatar:'Avatar',
+        soon:'Photos coming soon', noSched:'No schedule yet', notWorking:'Not working right now', allDay:'24 hours',
+        empty:'No profiles yet', from: v => `from <b>${v}</b>`, fromS: v => `from ${v}`, time: (a,b) => `${a} – ${b}`,
+        days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] },
+  ka: { allCities:'ყველა ქალაქი', cityLbl:'ქალაქი', mHome:'მთავარი', mGirls:'ჩვენი გოგონები', allCountries:'ყველა ქვეყანა', hasProfiles:'არის პროფილები', countryLbl:'ქვეყანა', noneCountry:'ამ ქვეყანაში ჯერ პროფილები არ არის', toCatalog:'პროფილების ნახვა', welcome:'კეთილი იყოს თქვენი მობრძანება', aboutT:'ფუფუნების ატმოსფერო', aboutD:'კერძო სივრცე, სადაც ყველა დეტალი თქვენი კომფორტისთვისაა შექმნილი. თბილი შუქი, ხავერდი და მარმარილო, ყურადღებიანი სერვისი და სრული კონფიდენციალურობა.', feats:['სრული კონფიდენციალურობა','მყუდრო კერძო გარემო','პირდაპირი კავშირი Telegram-სა და WhatsApp-ში'], atmos:'ინტერიერი', ourGirls:'ჩვენი გოგონები', choose:'არჩევანი', waitT:'გელოდებით', waitD:'აირჩიეთ პროფილი და მოგვწერეთ პირდაპირ Telegram-ში ან WhatsApp-ში', home:'მთავარი', back:'← ყველა პროფილი', all:'ყველა', onlineNow: n => `● ${n} ონლაინ ახლა`, noneOnline:'ახლა ონლაინ არავინ არის', profilesN: n => `${n} პროფილი`, links:'კონტაქტი', schedNav:'გრაფიკი', schedule:'სამუშაო გრაფიკი', gallery:'ფოტო და ვიდეო', prices:'ფასები', service:'სერვისები',
+        extra:'დამატებითი სერვისები', rules:'წესები', catalog:'კატალოგი', online:'ონლაინ', offline:'ოფლაინ',
+        onlineS:'ონლაინ', offlineS:'ოფლაინ', viewing:'ახლა ათვალიერებთ', video:'ვიდეო', photo:'ფოტო', avatar:'ავატარი',
+        soon:'ფოტო მალე დაემატება', noSched:'გრაფიკი არ არის მითითებული', notWorking:'ამჟამად არ ვმუშაობ', allDay:'24 საათი',
+        empty:'პროფილები ჯერ არ არის', from: v => `<b>${v}</b>-დან`, fromS: v => `${v}-დან`, time: (a,b) => `${a}-დან ${b}-მდე`,
+        days:['ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი','კვირა'] }
+};
+const LANGS = ['ru','en','ka'];
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch(e) {}
+  // первый заход: язык браузера посетителя (грузинский → KA, русский/СНГ → RU, остальные → EN)
+  const nav = (navigator.languages || [navigator.language || '']).map(x => String(x).toLowerCase().slice(0,2));
+  for (const n of nav){
+    if (n === 'ka') return 'ka';
+    if (['ru','uk','be','kk','ky','uz','hy','az'].includes(n)) return 'ru';
+    if (n) return 'en';
+  }
+  return 'ru';
+})();
+const L = () => I18N[LANG];
+
+/* перевод текстов профиля: берём p.tr[язык], если пусто — русский вариант */
+const T = (p, k) => (p.tr && p.tr[LANG] && p.tr[LANG][k]) || p[k] || '';
+const TL = (p, k, pairs) => (p[k] || []).map((v, i) => {
+  const t = p.tr && p.tr[LANG] && p.tr[LANG][k] && p.tr[LANG][k][i];
+  return pairs ? [t || v[0], ...v.slice(1)] : (t || v);
+});
+
+/* тексты главной: SITE.tr[язык], если пусто — русский */
+const ST = k => (SITE.tr && SITE.tr[LANG] && SITE.tr[LANG][k]) || SITE[k] || '';
+const SITE_DEF = { hero:'media/site/reception.jpg', aboutImg:'media/site/facade.jpg', atmosphere:['media/site/lobby.jpg','media/site/lounge.jpg'] };
+const SI = k => SITE[k] === undefined ? SITE_DEF[k] : SITE[k];
+const CROWN = '<svg class="crown" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M6 22l12 10 14-20 14 20 12-10-5 28H11z"/><rect x="11" y="52" width="42" height="5" rx="1.5"/><circle cx="6" cy="20" r="3.5"/><circle cx="32" cy="10" r="3.5"/><circle cx="58" cy="20" r="3.5"/></svg>';
+const isHome = () => !/profile-\d+/.test(location.hash);
+
+function setLang(l){
+  LANG = l;
+  try { localStorage.setItem('lang', l); } catch(e) {}
+  const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+  document.documentElement.lang = l;
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  renderMenu();
+  if (PROFILES.length) render();
+}
+document.getElementById('lang').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+
+function renderMenu(){
+  const l = L();
+  if (isHome()) { document.getElementById('menu').innerHTML = ''; return; }
+  document.getElementById('menu').innerHTML = [['links',l.links],['schedule',l.schedNav],['gallery',l.gallery],['prices',l.prices],
+    ['service',l.service],['extra',l.extra],['rules',l.rules],['catalog',l.catalog]]
+    .map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+}
+
+/* ================= рендер (менять не нужно) ================= */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = (src, label) => src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<div class="ph">${esc(label)}</div>`;
+const ICON_TG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.3l-.4 5.6c.6 0 .8-.3 1.1-.6l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.7-17.3c.3-1.5-.6-2.1-1.6-1.7L1.4 10.1c-1.5.6-1.4 1.4-.3 1.8l5.6 1.7L19.6 5.5c.6-.4 1.2-.2.7.2"/></svg>';
+const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
+const rows = arr => arr.map(([a,b]) => `<div class="price-row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
+// цены в две колонки (например «У меня» / «Выезд»); вторая колонка появляется, если в ней есть хоть одна цена
+function priceTable(p){
+  const list = TL(p, 'prices', true);
+  if (!list.some(r => String(r[2] || '').trim())) return rows(list);
+  const tr = p.tr && p.tr[LANG] && p.tr[LANG].priceCols;
+  const cols = [0,1].map(i => (tr && tr[i]) || (p.priceCols || [])[i] || '');
+  const head = cols.some(Boolean) ? `<div class="price-row p3 head"><span></span><span>${esc(cols[0])}</span><span>${esc(cols[1])}</span></div>` : '';
+  return head + list.map(([a,b,c]) => `<div class="price-row p3"><span>${esc(a)}</span><span>${esc(b || '—')}</span><span>${esc(c || '—')}</span></div>`).join('');
+}
+const bullets = arr => `<ul class="list">${arr.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+
+/* ---------- WhatsApp: готовое сообщение со ссылкой на анкету ----------
+   Текст меняется в кабинете (Настройки сайта). {name} — имя, {link} — ссылка на анкету. */
+const WA_DEFAULT = "Hey {name} 😘 I just came across your profile and honestly couldn't stop looking… You're stunning 🔥 Are you free to meet? 😉\n{link}";
+function waLink(p){
+  const raw = String(p.whatsapp || '').trim(); if (!raw) return '';
+  let u; try { u = new URL(raw); } catch(e){ return raw; }
+  if (/(^|\.)wa\.me$/.test(u.hostname)) u.pathname = '/' + u.pathname.replace(/\D/g, '');      // wa.me/+995… → wa.me/995…
+  else if (!/whatsapp\.com$/.test(u.hostname)) return raw;
+  const link = location.origin + location.pathname + '#profile-' + p.id;
+  const tpl = (SITE.waMessage && SITE.waMessage.trim()) || WA_DEFAULT;
+  const text = tpl.replace(/\{name\}/g, (p.tr && p.tr.en && p.tr.en.name) || p.name || '').replace(/\{link\}/g, link);
+  u.searchParams.delete('text');
+  const q = u.searchParams.toString();
+  return u.origin + u.pathname + '?' + (q ? q + '&' : '') + 'text=' + encodeURIComponent(text);   // пробелы как %20 — WhatsApp понимает везде
+}
+
+function render(){
+  renderMenu();
+  document.body.classList.toggle('home', isHome());
+  if (isHome()) renderHome(); else renderProfile();
+}
+
+function catalogCards(activeId){
+  const l = L();
+  return PROFILES.map(x => `<a class="pcard ${x.id===activeId?'active':''}" href="#profile-${x.id}" data-id="${x.id}">
+        <div class="img"><span class="st js-st" data-id="${x.id}"></span>${img(x.avatar || x.photos[0], T(x,'name'))}</div>
+        <div class="info"><b>${esc(T(x,'name'))}</b><small>${esc(T(x,'city'))} · ${esc(l.fromS(x.priceFrom))}</small>
+        ${x.id===activeId ? `<div class="now">● ${l.viewing}</div>` : ''}</div>
+      </a>`).join('');
+}
+
+function countryOptions(){
+  const l = L(), cnt = {};
+  PROFILES.forEach(p => { const c = pCountry(p); cnt[c] = (cnt[c] || 0) + 1; });
+  if (COUNTRY !== 'all' && !COUNTRY_RU[COUNTRY]) COUNTRY = 'all';
+  const sortN = arr => arr.sort((a,b) => countryName(a,LANG).localeCompare(countryName(b,LANG), LANG));
+  const opt = c => `<option value="${c}"${c===COUNTRY?' selected':''}>${esc(countryName(c,LANG))}${cnt[c] ? ` (${cnt[c]})` : ''}</option>`;
+  const have = sortN(Object.keys(cnt).filter(c => COUNTRY_RU[c]));
+  return `<option value="all"${COUNTRY==='all'?' selected':''}>${l.allCountries} (${PROFILES.length})</option>`
+    + (have.length ? `<optgroup label="${l.hasProfiles}">${have.map(opt).join('')}</optgroup>` : '')
+    + CONTINENTS.map(g => `<optgroup label="${esc(g.name[LANG] || g.name.ru)}">${sortN(g.countries.map(x => x.code)).map(opt).join('')}</optgroup>`).join('');
+}
+// города — только те, что есть в анкетах выбранной страны
+function fillCities(){
+  const sel = document.getElementById('city'); if (!sel) return;
+  const l = L(), cnt = {}, label = {};
+  PROFILES.filter(inCountry).forEach(p => { const c = pCity(p); if (!c) return; cnt[c] = (cnt[c] || 0) + 1; const t = T(p,'city') || p.city; (label[c] = label[c] || {})[t] = (label[c][t] || 0) + 1; });
+  for (const c in label) label[c] = Object.entries(label[c]).sort((a,b) => b[1]-a[1])[0][0];
+  const list = Object.keys(cnt).sort((a,b) => label[a].localeCompare(label[b], LANG));
+  if (CITY !== 'all' && !cnt[CITY]) CITY = 'all';
+  const total = list.reduce((n,c) => n + cnt[c], 0);
+  sel.innerHTML = `<option value="all">${l.allCities}${total ? ` (${total})` : ''}</option>`
+    + list.map(c => `<option value="${esc(c)}"${c===CITY?' selected':''}>${esc(label[c])} (${cnt[c]})</option>`).join('');
+  document.getElementById('cityBox').style.display = list.length ? '' : 'none';
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'city') return;
+  CITY = e.target.value; try { localStorage.setItem('city', CITY); } catch(err) {}
+  applyFilter();
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'country') return;
+  COUNTRY = e.target.value; try { localStorage.setItem('country', COUNTRY); } catch(err) {}
+  e.target.querySelectorAll('option').forEach(o => o.selected = o.value === COUNTRY);   // одна и та же страна может быть в двух группах
+  fillCities(); applyFilter();
+});
+
+function renderHome(){
+  const l = L();
+  const title = ST('title') || 'TABU', sub = ST('subtitle');
+  const hero = SI('hero'), atm = (SI('atmosphere') || []).filter(Boolean);
+  document.title = title;
+  document.getElementById('app').innerHTML = `
+  <div class="fade">
+    <header class="cover bleed">
+      ${hero ? `<img src="${esc(hero)}" alt="">` : ''}
+      <div class="in">
+        <h1>${esc(title)}</h1>
+        <div class="ornament">${l.welcome}</div>
+        ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
+        <div class="cta"><a class="gbtn" href="#catalog" data-scroll>${l.toCatalog} →</a></div>
+        <div class="chips"><span class="chip js-count"></span></div>
+      </div>
+    </header>
+
+    <section id="catalog">
+      <div class="htitle"><div class="kicker">${l.choose} · ${l.profilesN(PROFILES.length)}</div><h2>${l.ourGirls}</h2></div>
+      <div class="cat-bar">
+        <label class="country" title="${l.countryLbl}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <select id="country" aria-label="${l.countryLbl}">${countryOptions()}</select></label>
+        <label class="country" id="cityBox" title="${l.cityLbl}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <select id="city" aria-label="${l.cityLbl}"></select></label>
+        <div class="filter" id="filter"><button data-f="all">${l.all}</button><button data-f="online">${l.online}</button></div>
+      </div>
+      <div class="catalog" id="homeCat">${catalogCards(0)}<p class="empty-on" style="display:none"></p></div>
+    </section>
+
+    <section class="outro bleed">
+      ${hero ? `<img src="${esc(atm[atm.length-1] || hero)}" alt="" loading="lazy">` : ''}
+      <div class="in"><h2>${l.waitT}</h2><p class="about" style="text-align:center;max-width:520px;margin:0 auto 26px">${l.waitD}</p>
+        <a class="gbtn" href="#catalog" data-scroll>${l.toCatalog} →</a></div>
+    </section>
+  </div>`;
+  fillCities();
+  updateOnline();
+}
+
+function renderProfile() {
+  const l = L();
+  const id = Number((location.hash.match(/profile-(\d+)/) || [])[1]) || 1;
+  const p = PROFILES.find(x => x.id === id) || PROFILES[0];
+  document.title = T(p, 'name');
+
+  const media = [
+    ...p.videos.map((v,i) => `<div class="media wide" data-type="video" data-src="${esc(v)}">
+        ${v ? `<video src="${esc(v)}" muted loop playsinline preload="metadata"></video>` : `<div class="ph">${l.video} ${i+1}</div>`}
+        <span class="badge">▶ ${l.video}</span></div>`),
+    ...p.photos.map((s,i) => `<div class="media" data-type="img" data-src="${esc(s)}">${img(s, l.photo+' '+(i+1))}</div>`)
+  ].join('');
+
+  const schedNote = T(p, 'scheduleNote'), note = T(p, 'note');
+
+  document.getElementById('app').innerHTML = `
+  <div class="fade">
+    <a class="back" href="#">${l.back}</a>
+    <header class="hero withback">
+      <div class="avatar-wrap"><div class="avatar">${img(p.avatar, l.avatar)}</div><span class="dot js-dot"></span></div>
+      <h1>${esc(T(p,'name'))}</h1>
+      <p class="tag">${esc(T(p,'tagline'))}</p>
+      <div class="chips"><span class="chip js-online"></span><span class="chip">📍 ${esc([T(p,'city'), countryName(pCountry(p), LANG)].filter(Boolean).join(', '))}</span><span class="chip">${l.from(esc(p.priceFrom))}</span></div>
+    </header>
+
+    <section id="links"><h2>${l.links}</h2>
+      <div class="links">
+        <a class="btn tg" href="${esc(p.telegram)}" target="_blank" rel="noopener">${ICON_TG} Telegram</a>
+        <a class="btn wa" href="${esc(waLink(p))}" target="_blank" rel="noopener">${ICON_WA} WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="schedule"><h2>${l.schedule}</h2><div class="box">
+      ${scheduleRows(p)}
+      ${schedNote ? `<div class="note">${esc(schedNote)}</div>` : ''}
+    </div></section>
+
+    <section id="gallery"><h2>${l.gallery}</h2><div class="gallery">${media || `<div class="media"><div class="ph">${l.soon}</div></div>`}</div></section>
+    <section id="prices"><h2>${l.prices}</h2><div class="box">${priceTable(p)}</div></section>
+    <section id="service"><h2>${l.service}</h2><div class="box">${bullets(TL(p,'service'))}</div></section>
+    <section id="extra"><h2>${l.extra}</h2><div class="box">${rows(TL(p,'extra',true))}</div></section>
+    <section id="rules"><h2>${l.rules}</h2><div class="box">${bullets(TL(p,'rules'))}
+      ${note ? `<div class="note">${esc(note)}</div>` : ''}
+    </div></section>
+
+    <section id="catalog"><h2>${l.catalog}</h2><div class="catalog">${catalogCards(p.id)}</div></section>
+  </div>`;
+
+  updateOnline();
+
+  // видео в галерее играет при наведении
+  document.querySelectorAll('.media video').forEach(v => {
+    const box = v.closest('.media');
+    box.addEventListener('mouseenter', () => v.play().catch(()=>{}));
+    box.addEventListener('mouseleave', () => v.pause());
+  });
+}
+
+/* ---------- онлайн и график ----------
+   status: "auto" — по графику, "online" — всегда онлайн, "offline" — не в сети.
+   schedule: 7 дней (Пн..Вс) {on, from, to}. Если to меньше from — смена через полночь. */
+let TZ = undefined;
+const toMin = s => { const [h,m] = String(s||'0:0').split(':').map(Number); return (h||0)*60 + (m||0); };
+function nowParts(){
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone: TZ, weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+  const get = t => parts.find(x => x.type === t).value;
+  return { day: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(get('weekday')), min: (+get('hour')%24)*60 + +get('minute') };
+}
+function isOnline(p){
+  if (p.status === 'online') return true;
+  if (p.status === 'offline') return false;
+  const s = p.schedule || []; if (!s.length) return false;
+  const {day, min} = nowParts();
+  const t = s[day], y = s[(day+6)%7];
+  if (t && t.on){ const f=toMin(t.from), e=toMin(t.to);
+    if (f === e || (f < e ? min >= f && min < e : min >= f)) return true; }
+  if (y && y.on){ const f=toMin(y.from), e=toMin(y.to); if (f > e && min < e) return true; }
+  return false;
+}
+function scheduleRows(p){
+  const l = L(), s = p.schedule || [];
+  if (!s.length) return `<p style="color:var(--muted)">${l.noSched}</p>`;
+  // соседние рабочие дни с одинаковым временем склеиваются: «Вторник – Воскресенье»
+  const groups = [];
+  s.forEach((r, i) => {
+    if (!r || !r.on) return;
+    const g = groups[groups.length - 1];
+    if (g && g.end === i - 1 && g.from === r.from && g.to === r.to) g.end = i;
+    else groups.push({start: i, end: i, from: r.from, to: r.to});
+  });
+  if (!groups.length) return `<p style="color:var(--muted)">${l.notWorking}</p>`;
+  return groups.map(g => {
+    const days = g.start === g.end ? l.days[g.start] : `${l.days[g.start]} – ${l.days[g.end]}`;
+    const time = toMin(g.from) === toMin(g.to) ? l.allDay : l.time(esc(g.from), esc(g.to));
+    return `<div class="sched-line"><span class="d">${days}</span><span class="t">${time}</span></div>`;
+  }).join('');
+}
+function updateOnline(){
+  const l = L();
+  if (!PROFILES.length) return;
+  document.querySelectorAll('.js-st').forEach(el => { const x = PROFILES.find(q => q.id === +el.dataset.id); const o = x && isOnline(x);
+    el.className = 'st js-st ' + (o?'on':'off'); el.textContent = o ? '● ' + l.onlineS : l.offlineS; });
+  if (isHome()){
+    const n = PROFILES.filter(isOnline).length;
+    const c = document.querySelector('.js-count');
+    if (c){ c.className = 'chip js-count ' + (n ? 'online' : 'offline'); c.textContent = n ? l.onlineNow(n) : '○ ' + l.noneOnline; }
+    applyFilter();
+    return;
+  }
+  const id = Number((location.hash.match(/profile-(\d+)/) || [])[1]);
+  const p = PROFILES.find(x => x.id === id) || PROFILES[0];
+  const on = isOnline(p);
+  const chip = document.querySelector('.js-online');
+  if (chip){ chip.className = 'chip js-online ' + (on?'online':'offline'); chip.textContent = on ? '● ' + l.online : '○ ' + l.offline; }
+  const dot = document.querySelector('.js-dot'); if (dot) dot.className = 'dot js-dot' + (on?' on':'');
+}
+function applyFilter(){
+  const f = document.getElementById('filter'); if (!f) return;
+  f.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === FILTER));
+  let shown = 0;
+  document.querySelectorAll('#homeCat .pcard').forEach(c => {
+    const x = PROFILES.find(q => q.id === +c.dataset.id);
+    const hide = !x || !inCountry(x) || (CITY !== 'all' && pCity(x) !== CITY) || (FILTER === 'online' && !isOnline(x));
+    c.classList.toggle('hide', hide); if (!hide) shown++;
+  });
+  const e = document.querySelector('#homeCat .empty-on');
+  if (e){ e.style.display = shown ? 'none' : ''; e.textContent = FILTER === 'online' && PROFILES.some(inCountry) ? L().noneOnline : L().noneCountry; }
+}
+document.addEventListener('click', e => { const b = e.target.closest('#filter [data-f]'); if (b){ FILTER = b.dataset.f; applyFilter(); } });
+setInterval(updateOnline, 60000);   // статус обновляется сам каждую минуту
+
+// пункты меню прокручивают к разделу, не меняя адрес — профиль не сбивается
+document.getElementById('menu').addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault();
+  const el = document.querySelector(a.getAttribute('href')); el && el.scrollIntoView({behavior:'smooth'});
+});
+
+// переход между профилями — с прокруткой наверх
+window.addEventListener('hashchange', () => {
+  if (isHome() || /profile-\d+/.test(location.hash)) { render(); window.scrollTo({top:0,behavior:'smooth'}); }
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-scroll]'); if (!a) return;
+  e.preventDefault(); const el = document.querySelector(a.getAttribute('href')); el && el.scrollIntoView({behavior:'smooth'});
+});
+const navTop = document.querySelector('.top');
+addEventListener('scroll', () => navTop.classList.toggle('scrolled', scrollY > 40), {passive:true});
+/* ---------- Menu ---------- */
+const mbtn = document.getElementById('mbtn'), mpanel = document.getElementById('mpanel');
+function openMenu(open){
+  mbtn.setAttribute('aria-expanded', open); mpanel.hidden = !open;
+  if (!open) return;
+  const l = L();
+  mpanel.innerHTML = `<a href="#">${l.mHome}</a><a href="#catalog" data-tocat>${l.mGirls}</a>`
+    + (PROFILES.length ? `<div class="sep"></div>` + PROFILES.map(x => `<a href="#profile-${x.id}"><span class="od${isOnline(x)?' on':''}"></span>${esc(T(x,'name'))}</a>`).join('') : '');
+}
+mbtn.addEventListener('click', e => { e.stopPropagation(); openMenu(mpanel.hidden); });
+mpanel.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  openMenu(false);
+  if (a.hasAttribute('data-tocat')){
+    e.preventDefault();
+    const go = () => { const el = document.getElementById('catalog'); el && el.scrollIntoView({behavior:'smooth'}); };
+    if (isHome()) go(); else { history.pushState(null, '', location.pathname + location.search); render(); setTimeout(go, 50); }
+  }
+});
+document.addEventListener('click', e => { if (!mpanel.hidden && !e.target.closest('.mwrap')) openMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
+
+// «← Все анкеты» ведёт на главную (без «#» в адресе)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#"]'); if (!a) return;
+  e.preventDefault();
+  if (isHome()) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  history.pushState(null, '', location.pathname + location.search);
+  render(); window.scrollTo({top:0});
+});
+window.addEventListener('popstate', () => render());
+setLang(LANG);
+// с сервером (кабинет) — /api/data; на GitHub Pages — готовый файл data.json
+fetch('/api/data', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); })
+  .catch(() => fetch('data.json', {cache: 'no-store'}).then(r => r.json()))
+  .then(d => {
+  PROFILES = d.profiles || [];
+  SITE = d.site || {};
+  try { if (d.site && d.site.timezone) { new Intl.DateTimeFormat('en', {timeZone: d.site.timezone}); TZ = d.site.timezone; } } catch(e) {}
+  if (d.site && d.site.footer) document.querySelector('footer').textContent = d.site.footer;
+  if (!PROFILES.length) { document.getElementById('app').innerHTML = `<p style="padding:60px 0;text-align:center">${L().empty}</p>`; return; }
+  render();
+});
+
+// лайтбокс: клик по фото/видео открывает его крупно
+const lb = document.getElementById('lb'), lbC = document.getElementById('lbContent');
+const closeLb = () => { lb.classList.remove('open'); lbC.innerHTML = ''; };
+document.addEventListener('click', e => {
+  const m = e.target.closest('.media');
+  if (m && m.dataset.src) {
+    lbC.innerHTML = m.dataset.type === 'video'
+      ? `<video src="${m.dataset.src}" controls autoplay></video>`
+      : `<img src="${m.dataset.src}" alt="">`;
+    lb.classList.add('open');
+  }
+  if (e.target === lb || e.target.closest('.lb button')) closeLb();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
